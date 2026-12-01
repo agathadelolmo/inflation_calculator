@@ -1,0 +1,10 @@
+name: personal_inflation
+title:
+username: agathadelolmotirado
+account: agathadelolmotirado
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18052500
+bundleId:
+url: https://agathadelolmotirado.shinyapps.io/personal_inflation/
+version: 1

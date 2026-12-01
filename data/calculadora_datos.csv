@@ -1,0 +1,229 @@
+"","X","anio","categoria_id","categoria","inflacion"
+"1",1,2007,"1","Food and non-alcoholic beverages",0.0369
+"2",2,2007,"10","Education",0.0447
+"3",3,2007,"11","Hotels, cafes and restaurants",0.0485
+"4",4,2007,"12","Other goods and services",0.0326
+"5",5,2007,"2","Alcoholic beverages and tobacco",0.0702
+"6",6,2007,"3","Clothing and footwear",0.0107
+"7",7,2007,"4","Housing, water, electricity, gas",0.0366
+"8",8,2007,"5","Household equipment",0.0259
+"9",9,2007,"6","Health",-0.0152
+"10",10,2007,"7","Transport",0.0205
+"11",11,2007,"8","Communications",0.0018
+"12",12,2007,"9","Leisure and culture",-0.0066
+"13",13,2008,"1","Food and non-alcoholic beverages",0.0588
+"14",14,2008,"10","Education",0.0398
+"15",15,2008,"11","Hotels, cafes and restaurants",0.0471
+"16",16,2008,"12","Other goods and services",0.0331
+"17",17,2008,"2","Alcoholic beverages and tobacco",0.0395
+"18",18,2008,"3","Clothing and footwear",0.0067
+"19",19,2008,"4","Housing, water, electricity, gas",0.0665
+"20",20,2008,"5","Household equipment",0.0257
+"21",21,2008,"6","Health",0.0017
+"22",22,2008,"7","Transport",0.0583
+"23",23,2008,"8","Communications",-2e-04
+"24",24,2008,"9","Leisure and culture",-0.0013
+"25",25,2009,"1","Food and non-alcoholic beverages",-0.0105
+"26",26,2009,"10","Education",0.0348
+"27",27,2009,"11","Hotels, cafes and restaurants",0.0193
+"28",28,2009,"12","Other goods and services",0.0252
+"29",29,2009,"2","Alcoholic beverages and tobacco",0.0885
+"30",30,2009,"3","Clothing and footwear",-0.0166
+"31",31,2009,"4","Housing, water, electricity, gas",0.013
+"32",32,2009,"5","Household equipment",0.0146
+"33",33,2009,"6","Health",-0.0067
+"34",34,2009,"7","Transport",-0.0582
+"35",35,2009,"8","Communications",-0.0067
+"36",36,2009,"9","Leisure and culture",-0.0039
+"37",37,2010,"1","Food and non-alcoholic beverages",-0.0084
+"38",38,2010,"10","Education",0.025
+"39",39,2010,"11","Hotels, cafes and restaurants",0.0121
+"40",40,2010,"12","Other goods and services",0.0228
+"41",41,2010,"2","Alcoholic beverages and tobacco",0.1091
+"42",42,2010,"3","Clothing and footwear",-0.0031
+"43",43,2010,"4","Housing, water, electricity, gas",0.0353
+"44",44,2010,"5","Household equipment",0.0058
+"45",45,2010,"6","Health",-0.0096
+"46",46,2010,"7","Transport",0.0688
+"47",47,2010,"8","Communications",-0.0075
+"48",48,2010,"9","Leisure and culture",-0.0124
+"49",49,2011,"1","Food and non-alcoholic beverages",0.0205
+"50",50,2011,"10","Education",0.0241
+"51",51,2011,"11","Hotels, cafes and restaurants",0.0159
+"52",52,2011,"12","Other goods and services",0.0292
+"53",53,2011,"2","Alcoholic beverages and tobacco",0.1021
+"54",54,2011,"3","Clothing and footwear",0.0027
+"55",55,2011,"4","Housing, water, electricity, gas",0.0724
+"56",56,2011,"5","Household equipment",0.0113
+"57",57,2011,"6","Health",-0.0133
+"58",58,2011,"7","Transport",0.0802
+"59",59,2011,"8","Communications",-0.0081
+"60",60,2011,"9","Leisure and culture",-9e-04
+"61",61,2012,"1","Food and non-alcoholic beverages",0.0233
+"62",62,2012,"10","Education",0.048
+"63",63,2012,"11","Hotels, cafes and restaurants",0.0089
+"64",64,2012,"12","Other goods and services",0.0233
+"65",65,2012,"2","Alcoholic beverages and tobacco",0.0591
+"66",66,2012,"3","Clothing and footwear",0.0027
+"67",67,2012,"4","Housing, water, electricity, gas",0.0507
+"68",68,2012,"5","Household equipment",0.0088
+"69",69,2012,"6","Health",0.0354
+"70",70,2012,"7","Transport",0.0479
+"71",71,2012,"8","Communications",-0.0339
+"72",72,2012,"9","Leisure and culture",0.0069
+"73",73,2013,"1","Food and non-alcoholic beverages",0.0279
+"74",74,2013,"10","Education",0.0808
+"75",75,2013,"11","Hotels, cafes and restaurants",0.005
+"76",76,2013,"12","Other goods and services",0.0204
+"77",77,2013,"2","Alcoholic beverages and tobacco",0.0609
+"78",78,2013,"3","Clothing and footwear",4e-04
+"79",79,2013,"4","Housing, water, electricity, gas",0.0091
+"80",80,2013,"5","Household equipment",0.0093
+"81",81,2013,"6","Health",0.0688
+"82",82,2013,"7","Transport",0.0041
+"83",83,2013,"8","Communications",-0.0423
+"84",84,2013,"9","Leisure and culture",0.0073
+"85",85,2014,"1","Food and non-alcoholic beverages",-0.0035
+"86",86,2014,"10","Education",0.0177
+"87",87,2014,"11","Hotels, cafes and restaurants",0.0048
+"88",88,2014,"12","Other goods and services",0.0099
+"89",89,2014,"2","Alcoholic beverages and tobacco",0.0145
+"90",90,2014,"3","Clothing and footwear",0.0011
+"91",91,2014,"4","Housing, water, electricity, gas",0.0133
+"92",92,2014,"5","Household equipment",-0.0055
+"93",93,2014,"6","Health",0.0013
+"94",94,2014,"7","Transport",-0.0095
+"95",95,2014,"8","Communications",-0.0611
+"96",96,2014,"9","Leisure and culture",-0.0136
+"97",97,2015,"1","Food and non-alcoholic beverages",0.0117
+"98",98,2015,"10","Education",0.0107
+"99",99,2015,"11","Hotels, cafes and restaurants",0.0084
+"100",100,2015,"12","Other goods and services",0.0159
+"101",101,2015,"2","Alcoholic beverages and tobacco",0.0136
+"102",102,2015,"3","Clothing and footwear",0.0033
+"103",103,2015,"4","Housing, water, electricity, gas",-0.0211
+"104",104,2015,"5","Household equipment",-0.0022
+"105",105,2015,"6","Health",0.0014
+"106",106,2015,"7","Transport",-0.0447
+"107",107,2015,"8","Communications",-0.0182
+"108",108,2015,"9","Leisure and culture",-0.0038
+"109",109,2016,"1","Food and non-alcoholic beverages",0.014
+"110",110,2016,"10","Education",0.0061
+"111",111,2016,"11","Hotels, cafes and restaurants",0.0111
+"112",112,2016,"12","Other goods and services",0.0159
+"113",113,2016,"2","Alcoholic beverages and tobacco",0.0049
+"114",114,2016,"3","Clothing and footwear",0.0063
+"115",115,2016,"4","Housing, water, electricity, gas",-0.0424
+"116",116,2016,"5","Household equipment",0.0016
+"117",117,2016,"6","Health",-0.0024
+"118",118,2016,"7","Transport",-0.0206
+"119",119,2016,"8","Communications",0.0256
+"120",120,2016,"9","Leisure and culture",-0.0095
+"121",121,2017,"1","Food and non-alcoholic beverages",0.0123
+"122",122,2017,"10","Education",0.0092
+"123",123,2017,"11","Hotels, cafes and restaurants",0.0186
+"124",124,2017,"12","Other goods and services",0.0089
+"125",125,2017,"2","Alcoholic beverages and tobacco",0.017
+"126",126,2017,"3","Clothing and footwear",0.0048
+"127",127,2017,"4","Housing, water, electricity, gas",0.0392
+"128",128,2017,"5","Household equipment",-0.0044
+"129",129,2017,"6","Health",0.0074
+"130",130,2017,"7","Transport",0.0417
+"131",131,2017,"8","Communications",0.013
+"132",132,2017,"9","Leisure and culture",0.0107
+"133",133,2018,"1","Food and non-alcoholic beverages",0.0165
+"134",134,2018,"10","Education",0.0079
+"135",135,2018,"11","Hotels, cafes and restaurants",0.0192
+"136",136,2018,"12","Other goods and services",0.009
+"137",137,2018,"2","Alcoholic beverages and tobacco",0.0186
+"138",138,2018,"3","Clothing and footwear",0.0086
+"139",139,2018,"4","Housing, water, electricity, gas",0.0236
+"140",140,2018,"5","Household equipment",0.0014
+"141",141,2018,"6","Health",0.0029
+"142",142,2018,"7","Transport",0.0356
+"143",143,2018,"8","Communications",0.0224
+"144",144,2018,"9","Leisure and culture",-0.0019
+"145",145,2019,"1","Food and non-alcoholic beverages",0.0103
+"146",146,2019,"10","Education",0.0097
+"147",147,2019,"11","Hotels, cafes and restaurants",0.02
+"148",148,2019,"12","Other goods and services",0.0139
+"149",149,2019,"2","Alcoholic beverages and tobacco",0.0067
+"150",150,2019,"3","Clothing and footwear",0.0093
+"151",151,2019,"4","Housing, water, electricity, gas",-0.0146
+"152",152,2019,"5","Household equipment",0.0065
+"153",153,2019,"6","Health",0.0081
+"154",154,2019,"7","Transport",0.0114
+"155",155,2019,"8","Communications",0.0077
+"156",156,2019,"9","Leisure and culture",-0.0046
+"157",157,2020,"1","Food and non-alcoholic beverages",0.0235
+"158",158,2020,"10","Education",0.006
+"159",159,2020,"11","Hotels, cafes and restaurants",0.0109
+"160",160,2020,"12","Other goods and services",0.0142
+"161",161,2020,"2","Alcoholic beverages and tobacco",0.0054
+"162",162,2020,"3","Clothing and footwear",0.0099
+"163",163,2020,"4","Housing, water, electricity, gas",-0.0354
+"164",164,2020,"5","Household equipment",0.0038
+"165",165,2020,"6","Health",0.0037
+"166",166,2020,"7","Transport",-0.0379
+"167",167,2020,"8","Communications",-0.012
+"168",168,2020,"9","Leisure and culture",-0.0061
+"169",169,2021,"1","Food and non-alcoholic beverages",0.0185
+"170",170,2021,"10","Education",0.0015
+"171",171,2021,"11","Hotels, cafes and restaurants",0.0087
+"172",172,2021,"12","Other goods and services",0.01
+"173",173,2021,"2","Alcoholic beverages and tobacco",0.003
+"174",174,2021,"3","Clothing and footwear",0.0102
+"175",175,2021,"4","Housing, water, electricity, gas",0.1114
+"176",176,2021,"5","Household equipment",0.0094
+"177",177,2021,"6","Health",0.0068
+"178",178,2021,"7","Transport",0.073
+"179",179,2021,"8","Communications",-0.0299
+"180",180,2021,"9","Leisure and culture",0.0016
+"181",181,2022,"1","Food and non-alcoholic beverages",0.1164
+"182",182,2022,"10","Education",0.0125
+"183",183,2022,"11","Hotels, cafes and restaurants",0.064
+"184",184,2022,"12","Other goods and services",0.0352
+"185",185,2022,"2","Alcoholic beverages and tobacco",0.0387
+"186",186,2022,"3","Clothing and footwear",0.0267
+"187",187,2022,"4","Housing, water, electricity, gas",0.1551
+"188",188,2022,"5","Household equipment",0.0634
+"189",189,2022,"6","Health",0.011
+"190",190,2022,"7","Transport",0.1215
+"191",191,2022,"8","Communications",-0.0125
+"192",192,2022,"9","Leisure and culture",0.028
+"193",193,2023,"1","Food and non-alcoholic beverages",0.1166
+"194",194,2023,"10","Education",0.0197
+"195",195,2023,"11","Hotels, cafes and restaurants",0.0684
+"196",196,2023,"12","Other goods and services",0.0475
+"197",197,2023,"2","Alcoholic beverages and tobacco",0.0761
+"198",198,2023,"3","Clothing and footwear",0.0223
+"199",199,2023,"4","Housing, water, electricity, gas",-0.1101
+"200",200,2023,"5","Household equipment",0.0502
+"201",201,2023,"6","Health",0.0187
+"202",202,2023,"7","Transport",-0.0037
+"203",203,2023,"8","Communications",0.0311
+"204",204,2023,"9","Leisure and culture",0.0436
+"205",205,2024,"1","Food and non-alcoholic beverages",0.0357
+"206",206,2024,"10","Education",0.0275
+"207",207,2024,"11","Hotels, cafes and restaurants",0.0484
+"208",208,2024,"12","Other goods and services",0.0321
+"209",209,2024,"2","Alcoholic beverages and tobacco",0.0398
+"210",210,2024,"3","Clothing and footwear",0.0088
+"211",211,2024,"4","Housing, water, electricity, gas",0.0362
+"212",212,2024,"5","Household equipment",0.0075
+"213",213,2024,"6","Health",0.0203
+"214",214,2024,"7","Transport",0.0067
+"215",215,2024,"8","Communications",6e-04
+"216",216,2024,"9","Leisure and culture",0.0245
+"217",217,2025,"1","Food and non-alcoholic beverages",0.0244
+"218",218,2025,"10","Education",0.0255
+"219",219,2025,"11","Hotels, cafes and restaurants",0.043
+"220",220,2025,"12","Other goods and services",0.0352
+"221",221,2025,"2","Alcoholic beverages and tobacco",0.0385
+"222",222,2025,"3","Clothing and footwear",0.0041
+"223",223,2025,"4","Housing, water, electricity, gas",0.0618
+"224",224,2025,"5","Household equipment",0.0072
+"225",225,2025,"6","Health",0.0205
+"226",226,2025,"7","Transport",0.0053
+"227",227,2025,"8","Communications",0.0155
+"228",228,2025,"9","Leisure and culture",0.0085
