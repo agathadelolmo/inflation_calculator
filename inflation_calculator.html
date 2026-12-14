@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Por qué no todos sufrimos la misma inflación?</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Schibsted+Grotesk:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Story (scroll) first, then the reader's own giant receipt as the calculator. */
+:root{
+  --bg:#FFFFFF; --ink:#141414; --muted:#5E5E5E; --accent:#2445D6; --soft:#F1F2F6; --rule:#E3E3E3;
+  --counter:#1F3D34; --counter2:#2B4F44; --paper:#FBFAF4; --pmuted:#6B6A63;
+  --d2:#2445D6; --d1:#9AA9EE; --z:#E6E6E9; --i1:#FFE08A; --i2:#FFAA4D; --i3:#F0532D; --i4:#B3171D;
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted Grotesk",system-ui,sans-serif; --mono:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- story ---------- */
+.top{max-width:900px;margin:0 auto;padding:56px 16px 24px}
+.kick{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(36px,6vw,68px);line-height:1;letter-spacing:-.035em;margin:10px 0 16px;text-wrap:balance}
+.dek{font-size:21px;color:var(--muted);max-width:42ch;margin:0}
+.by{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:18px}
+html{scroll-behavior:smooth}
+.jump{display:inline-block;margin-top:22px;font-family:var(--sans);font-weight:800;font-size:16px;color:#fff;background:var(--counter);padding:12px 20px;border-radius:999px;text-decoration:none}
+.jump:hover{background:var(--ink)}
+.jump:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.scrolly{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,4vw,56px);max-width:1180px;margin:0 auto;padding:0 16px}
+.sticky{position:sticky;top:0;height:min(100vh,860px);display:flex;flex-direction:column;justify-content:center}
+.cartbox{position:relative;width:100%;aspect-ratio:10/8.2}
+.cartbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{font-family:var(--sans);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:2px solid var(--ink);padding-top:10px}
+.hud .who{font-size:14px;color:var(--muted);max-width:30ch}
+.hud .who b{display:block;color:var(--ink);font-size:16px;line-height:1.25}
+.hud .num{white-space:nowrap;font-weight:800;font-size:clamp(36px,5vw,58px);letter-spacing:-.04em;line-height:1}
+.hud .num small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-align:right}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+.steps{padding:min(30vh,260px) 0 min(30vh,260px)}
+.step{min-height:min(85vh,720px);display:flex;align-items:center}
+.step .card{max-width:460px}
+.step h2{font-family:var(--sans);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+.step p{margin:0 0 12px}
+.hl{background:linear-gradient(transparent 60%,var(--i1) 60%)}
+.vs{display:flex;gap:28px;font-family:var(--sans);margin-top:12px}
+.vs div{font-size:13px;color:var(--muted);max-width:16ch;line-height:1.3}
+.vs b{display:block;font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr}
+  .sticky{height:auto;padding-top:8px;background:var(--bg);z-index:2;border-bottom:1px solid var(--rule)}
+  .cartbox{aspect-ratio:10/7} .hud .num{font-size:34px} .sticky .legend{display:none}
+  .steps{padding-top:min(10vh,80px)} .step{min-height:min(75vh,620px)}
+}
+
+/* ---------- the reader's receipt ---------- */
+.counter{background:repeating-linear-gradient(90deg,var(--counter) 0 46px,var(--counter2) 46px 48px);padding:70px 16px 80px;color:var(--ink)}
+.counter .intro{max-width:560px;margin:0 auto 34px;color:#fff;font-family:var(--sans)}
+.counter .intro h2{font-weight:800;font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;line-height:1;margin:0 0 10px}
+.counter .intro p{margin:0;font-family:var(--serif);font-size:19px;color:#DDE7E2}
+.paper{max-width:560px;margin:0 auto;background:var(--paper);padding:26px clamp(18px,5vw,40px) 30px;position:relative;font-family:var(--mono);font-size:16px;line-height:1.45;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.paper::before,.paper::after{content:"";position:absolute;left:0;right:0;height:12px;background-size:16px 12px}
+.paper::before{top:-12px;background-image:radial-gradient(circle at 8px 12px,var(--paper) 7.5px,transparent 8px)}
+.paper::after{bottom:-12px;background-image:radial-gradient(circle at 8px 0,var(--paper) 7.5px,transparent 8px)}
+.paper .c{text-align:center}
+.store{font-family:var(--sans);font-weight:800;font-size:clamp(30px,7vw,46px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:4px 0 6px}
+.sub,.fine{font-size:12.5px;color:var(--pmuted)}
+.fine{line-height:1.5}.fine a{color:inherit}
+.paper hr{border:0;border-top:2px dashed var(--ink);margin:16px 0}
+.paper hr.thin{border-top:1px dashed var(--pmuted)}
+.paper .cartbox{aspect-ratio:10/7.2;margin-top:4px}
+.cap{font-size:13px;color:var(--pmuted);text-align:center;margin:0}
+.paper .legend{justify-content:center;font-family:var(--mono);color:var(--pmuted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lbl{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--pmuted)}
+.sq{font:inherit;font-weight:700;background:transparent;border:2px solid var(--ink);color:var(--ink);cursor:pointer;width:32px;height:32px;display:inline-grid;place-items:center;padding:0}
+.sq:active{background:var(--ink);color:var(--paper)}
+.stp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+.big{font-family:var(--sans);font-weight:800;font-size:26px}
+.paper input[type=range]{width:100%;accent-color:var(--ink);margin:8px 0 0}
+.yr{display:flex;align-items:center;gap:8px}
+.yr output{font-family:var(--sans);font-weight:800;font-size:26px;min-width:3.2ch;text-align:center}
+.play{width:auto;padding:0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+/* queue of households */
+.queue h3,.paper h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--pmuted);font-weight:400;margin:0 0 8px}
+.line{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:30px 0 4px;position:relative}
+.line span{aspect-ratio:1;background:var(--z);border-radius:2px;display:grid;place-items:center}
+.line span svg{width:70%;height:70%;opacity:.45}
+.line span.me{background:var(--ink)} .line span.me svg{opacity:1;stroke:var(--paper)}
+.line .you{position:absolute;top:-26px;transform:translateX(-50%);font-weight:700;font-size:13px;white-space:nowrap;transition:left .3s}
+.line .you::after{content:"▼";display:block;text-align:center;font-size:9px;line-height:1}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--pmuted)}
+.qtext{font-size:15px;margin:10px 0 0}
+.qtext b{background:var(--i1);padding:0 3px}
+/* history */
+.hist{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:60px;margin-top:10px;--zero:60px}
+.hist button{border:0;padding:0;background:transparent;height:100%;position:relative;cursor:pointer}
+.hist button::before{content:"";position:absolute;left:-1px;right:-1px;top:var(--zero);height:1px;background:var(--pmuted);opacity:.6}
+.hist .b{position:absolute;left:0;right:0;min-height:2px;transition:height .3s,top .3s,background-color .3s}
+.hist button[aria-pressed="true"] .b{outline:2px solid var(--ink);outline-offset:1px}
+/* items */
+.items{list-style:none;margin:0;padding:0}
+.items li,.colh{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center}
+.items li{padding:3px 0;font-variant-numeric:tabular-nums}
+.items svg{width:18px;height:18px}
+.items .e{color:var(--pmuted);font-size:14px;min-width:6ch;text-align:right}
+.items .p{min-width:7.5ch;text-align:right;font-weight:700;padding:0 4px}
+.items .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colh{font-size:12px;color:var(--pmuted);text-transform:uppercase;letter-spacing:.06em;align-items:end}
+.colh span:nth-child(3){min-width:6ch;text-align:right}.colh span:nth-child(4){min-width:7.5ch;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.total .k{font-family:var(--sans);font-weight:800;font-size:20px;text-transform:uppercase;line-height:1.05}
+.total .v{font-family:var(--sans);font-weight:800;font-size:clamp(52px,13vw,84px);letter-spacing:-.04em;line-height:.9;white-space:nowrap}
+.explain{font-size:15px;margin:10px 0 0}
+.explain b{background:var(--i1);padding:0 3px}
+.bar{height:46px;margin:18px auto 4px;max-width:300px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+.getit{margin:22px 0 4px;text-align:center}
+.getit button{font-family:var(--sans);font-weight:800;font-size:18px;color:var(--paper);background:var(--ink);border:0;padding:14px 26px;cursor:pointer;width:100%}
+.getit button:hover{background:var(--counter)}
+.getit .hide{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;margin-bottom:10px;cursor:pointer}
+.getit .hide input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.getit .msg{font-size:13px;color:var(--pmuted);min-height:1.2em;margin-top:6px}
+@media (max-width:420px){ .items .e,.colh span:nth-child(3){display:none} .items li,.colh{grid-template-columns:22px 1fr auto} .line{gap:2px} }
+/* language button */
+.langbtn{position:absolute;top:12px;right:12px;z-index:20;font-family:var(--sans);font-weight:800;font-size:14px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.langbtn:hover{background:var(--ink);color:#fff}
+/* own basket */
+.mode{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin:0 0 12px}
+.mode button{font:inherit;font-size:13px;font-weight:700;background:transparent;color:var(--ink);border:0;padding:9px 6px;cursor:pointer;line-height:1.2}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.ownhint{font-size:13px;color:var(--pmuted);margin:0 0 10px;line-height:1.45}
+.ownhint button{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+.items li .adj{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 8px}
+.items li .adj input{width:100%;margin:0;accent-color:var(--pmuted)}
+.items li.set .adj input{accent-color:var(--ink)}
+.items li .adj output{text-align:right;min-width:11ch;white-space:nowrap;font-weight:700;font-size:14px}
+.items.own li{padding-top:6px}
+</style>
+</head>
+<body>
+
+<button type="button" class="langbtn" id="langBtn" lang="en">English</button>
+
+<header class="top">
+  <div class="kick" data-t="kick"></div>
+  <h1 data-t="h1"></h1>
+  <p class="dek" data-t="dek"></p>
+  <div class="by" data-t="by"></div>
+  <a class="jump" href="#tuyo" data-t="jump"></a>
+</header>
+
+<section class="scrolly">
+  <div class="sticky">
+    <div class="cartbox" id="cartboxA"><canvas id="cvA" role="img" data-ta="aria-label:ariaA"></canvas></div>
+    <div class="hud" aria-live="polite"><div class="who"><b id="hudWho"></b><span id="hudYear"></span></div><div class="num"><small data-t="hudSmall"></small><span id="hudNum"></span></div></div>
+    <div class="legend" id="legendA"></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card" data-t="step0"></div></div>
+    <div class="step" data-step="1"><div class="card" data-t="step1"></div></div>
+    <div class="step" data-step="2"><div class="card" data-t="step2"></div></div>
+    <div class="step" data-step="3"><div class="card" data-t="step3"></div></div>
+    <div class="step" data-step="4"><div class="card" data-t="step4"></div></div>
+  </div>
+</section>
+
+<section class="counter" id="tuyo">
+  <div class="intro"><h2 data-t="cH"></h2><p data-t="cP"></p></div>
+  <main class="paper">
+    <div class="c sub" data-t="tSub"></div>
+    <div class="c store" data-t="tStore"></div>
+    <div class="c sub" data-t="tShop"></div>
+    <div class="cartbox" id="cartboxB"><canvas id="cvB" role="img" data-ta="aria-label:ariaB"></canvas></div>
+    <p class="cap" data-t="cap"></p>
+    <div class="legend" id="legendB"></div>
+    <hr>
+    <div class="row"><span class="lbl" data-t="adults"></span><span class="stp"><button type="button" class="sq" id="adMinus" data-ta="aria-label:adM">−</button><span id="adOut">2</span><button type="button" class="sq" id="adPlus" data-ta="aria-label:adP">+</button></span></div>
+    <div class="row" style="margin-top:8px"><span class="lbl" data-t="kids"></span><span class="stp"><button type="button" class="sq" id="chMinus" data-ta="aria-label:chM">−</button><span id="chOut">0</span><button type="button" class="sq" id="chPlus" data-ta="aria-label:chP">+</button></span></div>
+    <div class="row" style="margin-top:12px"><span class="lbl" data-t="spendL"></span><span class="big" id="spendOut">2.000 €</span></div>
+    <input type="range" id="spend" min="300" max="8000" step="50" value="2000" data-ta="aria-label:spendA">
+    <hr class="thin">
+    <div class="queue">
+      <h3 data-t="qH"></h3>
+      <div class="line" id="line"><div class="you" id="you"></div></div>
+      <div class="ends"><span data-t="endL"></span><span data-t="endR"></span></div>
+      <p class="qtext" id="qtext"></p>
+    </div>
+    <hr class="thin">
+    <div class="row"><span class="lbl" data-t="year"></span><span class="yr"><button type="button" class="sq" id="yPrev" data-ta="aria-label:yP">◀</button><output id="yOut">2022</output><button type="button" class="sq" id="yNext" data-ta="aria-label:yN">▶</button><button type="button" class="sq play" id="play"></button></span></div>
+    <div class="hist" id="hist" role="group" data-ta="aria-label:histL"></div>
+    <div class="row fine"><span>2007</span><span data-t="histL"></span><span>2025</span></div>
+    <hr>
+    <div id="ownBox" hidden>
+      <div class="mode" role="group" data-ta="aria-label:modeL"><button type="button" id="modeGroup" data-t="modeGroup"></button><button type="button" id="modeOwn" data-t="modeOwn"></button></div>
+      <p class="ownhint" id="ownHint"></p>
+    </div>
+    <div class="colh"><span></span><span data-t="colItem"></span><span data-t="colSpend"></span><span data-t="colInf"></span></div>
+    <ul class="items" id="items"></ul>
+    <hr>
+    <div class="total" aria-live="polite"><span class="k" data-t="totalK"></span><span class="v" id="total"></span></div>
+    <p class="explain" id="explain"></p>
+    <div class="row" style="margin-top:10px"><span data-t="natL"></span><b id="nat"></b></div>
+    <p class="explain" id="cmp"></p>
+    <div class="getit"><label class="hide"><input type="checkbox" id="hideMoney"> <span data-t="hideL"></span></label><button type="button" id="getTicket" data-t="getBtn"></button><div class="msg" id="getMsg" aria-live="polite"></div></div>
+    <hr class="thin">
+    <div class="c" data-t="thanks"></div>
+    <div class="bar" aria-hidden="true"></div>
+    <div class="c fine" data-t="credit"></div>
+    <hr class="thin">
+    <p class="fine" id="how"></p>
+  </main>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+// Datos agregados del TFG (sin microdatos). Generado desde los CSV de data/
+window.INFL_DATA = {"meta": {"source": "Encuesta de Presupuestos Familiares e IPC (INE). Elaboración propia.", "scale": {"adult": 0.7, "child": 0.3}}, "categories": [{"id": "1", "name": "Alimentación", "long": "Alimentos y bebidas no alcohólicas"}, {"id": "2", "name": "Alcohol y tabaco", "long": "Bebidas alcohólicas y tabaco"}, {"id": "3", "name": "Ropa y calzado", "long": "Vestido y calzado"}, {"id": "4", "name": "Vivienda y energía", "long": "Vivienda, agua, electricidad, gas y otros combustibles"}, {"id": "5", "name": "Hogar", "long": "Muebles y equipamiento del hogar"}, {"id": "6", "name": "Salud", "long": "Sanidad"}, {"id": "7", "name": "Transporte", "long": "Transporte"}, {"id": "8", "name": "Comunicaciones", "long": "Comunicaciones"}, {"id": "9", "name": "Ocio y cultura", "long": "Ocio y cultura"}, {"id": "10", "name": "Educación", "long": "Enseñanza"}, {"id": "11", "name": "Restaurantes y hoteles", "long": "Hoteles, cafés y restaurantes"}, {"id": "12", "name": "Otros", "long": "Otros bienes y servicios"}], "years": [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "inflation": {"1": [0.0369, 0.0588, -0.0105, -0.0084, 0.0205, 0.0233, 0.0279, -0.0035, 0.0117, 0.014, 0.0123, 0.0165, 0.0103, 0.0235, 0.0185, 0.1164, 0.1166, 0.0357, 0.0244], "2": [0.0702, 0.0395, 0.0885, 0.1091, 0.1021, 0.0591, 0.0609, 0.0145, 0.0136, 0.0049, 0.017, 0.0186, 0.0067, 0.0054, 0.003, 0.0387, 0.0761, 0.0398, 0.0385], "3": [0.0107, 0.0067, -0.0166, -0.0031, 0.0027, 0.0027, 0.0004, 0.0011, 0.0033, 0.0063, 0.0048, 0.0086, 0.0093, 0.0099, 0.0102, 0.0267, 0.0223, 0.0088, 0.0041], "4": [0.0366, 0.0665, 0.013, 0.0353, 0.0724, 0.0507, 0.0091, 0.0133, -0.0211, -0.0424, 0.0392, 0.0236, -0.0146, -0.0354, 0.1114, 0.1551, -0.1101, 0.0362, 0.0618], "5": [0.0259, 0.0257, 0.0146, 0.0058, 0.0113, 0.0088, 0.0093, -0.0055, -0.0022, 0.0016, -0.0044, 0.0014, 0.0065, 0.0038, 0.0094, 0.0634, 0.0502, 0.0075, 0.0072], "6": [-0.0152, 0.0017, -0.0067, -0.0096, -0.0133, 0.0354, 0.0688, 0.0013, 0.0014, -0.0024, 0.0074, 0.0029, 0.0081, 0.0037, 0.0068, 0.011, 0.0187, 0.0203, 0.0205], "7": [0.0205, 0.0583, -0.0582, 0.0688, 0.0802, 0.0479, 0.0041, -0.0095, -0.0447, -0.0206, 0.0417, 0.0356, 0.0114, -0.0379, 0.073, 0.1215, -0.0037, 0.0067, 0.0053], "8": [0.0018, -0.0002, -0.0067, -0.0075, -0.0081, -0.0339, -0.0423, -0.0611, -0.0182, 0.0256, 0.013, 0.0224, 0.0077, -0.012, -0.0299, -0.0125, 0.0311, 0.0006, 0.0155], "9": [-0.0066, -0.0013, -0.0039, -0.0124, -0.0009, 0.0069, 0.0073, -0.0136, -0.0038, -0.0095, 0.0107, -0.0019, -0.0046, -0.0061, 0.0016, 0.028, 0.0436, 0.0245, 0.0085], "10": [0.0447, 0.0398, 0.0348, 0.025, 0.0241, 0.048, 0.0808, 0.0177, 0.0107, 0.0061, 0.0092, 0.0079, 0.0097, 0.006, 0.0015, 0.0125, 0.0197, 0.0275, 0.0255], "11": [0.0485, 0.0471, 0.0193, 0.0121, 0.0159, 0.0089, 0.005, 0.0048, 0.0084, 0.0111, 0.0186, 0.0192, 0.02, 0.0109, 0.0087, 0.064, 0.0684, 0.0484, 0.043], "12": [0.0326, 0.0331, 0.0252, 0.0228, 0.0292, 0.0233, 0.0204, 0.0099, 0.0159, 0.0159, 0.0089, 0.009, 0.0139, 0.0142, 0.01, 0.0352, 0.0475, 0.0321, 0.0352]}, "shares": {"1": {"1": 0.189, "2": 0.0323, "3": 0.0437, "4": 0.3784, "5": 0.0292, "6": 0.0309, "7": 0.0734, "8": 0.0412, "9": 0.0379, "10": 0.0173, "11": 0.066, "12": 0.0608}, "2": {"1": 0.1749, "2": 0.0283, "3": 0.0475, "4": 0.3509, "5": 0.0336, "6": 0.0358, "7": 0.0829, "8": 0.0363, "9": 0.0452, "10": 0.0233, "11": 0.0762, "12": 0.0651}, "3": {"1": 0.159, "2": 0.0255, "3": 0.0507, "4": 0.3295, "5": 0.0374, "6": 0.0397, "7": 0.0926, "8": 0.0326, "9": 0.0516, "10": 0.0267, "11": 0.0875, "12": 0.0672}, "4": {"1": 0.1398, "2": 0.0231, "3": 0.0536, "4": 0.3084, "5": 0.0419, "6": 0.0428, "7": 0.1066, "8": 0.029, "9": 0.0584, "10": 0.0301, "11": 0.0975, "12": 0.0689}, "5": {"1": 0.1087, "2": 0.0184, "3": 0.0557, "4": 0.2764, "5": 0.0514, "6": 0.0481, "7": 0.1417, "8": 0.0231, "9": 0.0658, "10": 0.0332, "11": 0.1056, "12": 0.072}}, "national": {"2007": 0.0298, "2008": 0.0464, "2009": 0.0024, "2010": 0.022, "2011": 0.0412, "2012": 0.0312, "2013": 0.0153, "2014": 0.002, "2015": -0.0078, "2016": -0.0109, "2017": 0.0231, "2018": 0.018, "2019": 0.0021, "2020": -0.0095, "2021": 0.0485, "2022": 0.0955, "2023": 0.0, "2024": 0.029, "2025": 0.0346}, "quintile_inflation": {"1": {"2006": 0.0444, "2007": 0.0329, "2008": 0.0516, "2009": 0.0066, "2010": 0.0251, "2011": 0.0421, "2012": 0.0323, "2013": 0.0144, "2014": 0.001, "2015": -0.0098, "2016": -0.0128, "2017": 0.0234, "2018": 0.0187, "2019": 0.0011, "2020": -0.011, "2021": 0.0571, "2022": 0.1005, "2023": -0.0082, "2024": 0.0285, "2025": 0.0375}, "2": {"2006": 0.0435, "2007": 0.0314, "2008": 0.0498, "2009": 0.0039, "2010": 0.0253, "2011": 0.0436, "2012": 0.0331, "2013": 0.0155, "2014": 0.0012, "2015": -0.0104, "2016": -0.0126, "2017": 0.0242, "2018": 0.0189, "2019": 0.0015, "2020": -0.0112, "2021": 0.0555, "2022": 0.1011, "2023": -0.001, "2024": 0.0292, "2025": 0.0376}, "3": {"2006": 0.0419, "2007": 0.0304, "2008": 0.0483, "2009": 0.0038, "2010": 0.0251, "2011": 0.0423, "2012": 0.0328, "2013": 0.0158, "2014": 0.0011, "2015": -0.0099, "2016": -0.0115, "2017": 0.0238, "2018": 0.0184, "2019": 0.0023, "2020": -0.0108, "2021": 0.0536, "2022": 0.0982, "2023": 0.0026, "2024": 0.0297, "2025": 0.0373}, "4": {"2006": 0.0406, "2007": 0.0296, "2008": 0.0462, "2009": 0.0035, "2010": 0.0238, "2011": 0.0404, "2012": 0.0321, "2013": 0.016, "2014": 0.0012, "2015": -0.0093, "2016": -0.0104, "2017": 0.0232, "2018": 0.018, "2019": 0.003, "2020": -0.0099, "2021": 0.0505, "2022": 0.0963, "2023": 0.0062, "2024": 0.0299, "2025": 0.0362}, "5": {"2006": 0.0389, "2007": 0.0287, "2008": 0.0419, "2009": 0.0035, "2010": 0.0213, "2011": 0.0375, "2012": 0.0305, "2013": 0.016, "2014": 0.0017, "2015": -0.0072, "2016": -0.0076, "2017": 0.0222, "2018": 0.0171, "2019": 0.0042, "2020": -0.0077, "2021": 0.0451, "2022": 0.0902, "2023": 0.0123, "2024": 0.0301, "2025": 0.0353}}, "thresholds": {"2006": [642, 879, 1149, 1577, 14602], "2007": [690, 942, 1212, 1647, 20564], "2008": [713, 958, 1234, 1658, 14523], "2009": [674, 915, 1185, 1589, 18975], "2010": [662, 906, 1168, 1584, 11552], "2011": [655, 902, 1171, 1575, 34328], "2012": [645, 882, 1138, 1531, 10710], "2013": [623, 845, 1105, 1507, 10504], "2014": [620, 848, 1110, 1509, 11749], "2015": [626, 870, 1139, 1548, 12145], "2016": [736, 1004, 1310, 1777, 10711], "2017": [754, 1040, 1359, 1841, 10976], "2018": [768, 1058, 1385, 1885, 12950], "2019": [769, 1063, 1396, 1905, 10348], "2020": [689, 948, 1233, 1684, 8509], "2021": [763, 1030, 1349, 1839, 10367], "2022": [827, 1127, 1466, 1978, 10705], "2023": [829, 1138, 1488, 2022, 15884], "2024": [773, 1061, 1385, 1882, 13492], "2025": [789, 1094, 1425, 1914, 15914]}, "iva": null};
+
+</script>
+<script>
+/* InflCore: data helpers, the TFG method, colour scale and the physics shopping cart. */
+window.InflCore = (function () {
+  const D = window.INFL_DATA, cats = D.categories, years = D.years;
+  let LANG = "es";
+  const loc = () => LANG === "en" ? "en-GB" : "es-ES";
+  const nf = (x, d = 1) => x.toLocaleString(loc(), {minimumFractionDigits: d, maximumFractionDigits: d});
+  const pct = (x, d = 1) => (x > 0.00049 ? "+" : x < -0.00049 ? "−" : "") + nf(Math.abs(x) * 100, d) + (LANG === "en" ? "%" : " %");
+  const eur = x => { const n = new Intl.NumberFormat(loc(), {useGrouping: "always"}).format(Math.round(x)); return LANG === "en" ? "€" + n : n + " €"; };
+  const NAMES_EN = {"1": "Food", "2": "Alcohol & tobacco", "3": "Clothing & shoes", "4": "Housing & energy", "5": "Household goods", "6": "Health", "7": "Transport", "8": "Communications", "9": "Leisure & culture", "10": "Education", "11": "Restaurants & hotels", "12": "Other"};
+  const order = cats.map(c => c.id).sort((a, b) => D.shares["1"][b] - D.shares["1"][a]);
+  const nameOf = id => LANG === "en" ? NAMES_EN[id] : cats.find(c => c.id === id).name;
+
+  /* Method (same as the TFG calculator) */
+  const scale = st => 1 + Math.max(st.adults - 1, 0) * D.meta.scale.adult + st.children * D.meta.scale.child;
+  function qWeights(percap, year) {
+    const m = D.thresholds[String(year)] || D.thresholds[String(years.at(-1))];
+    const a = [m[0] / 2, (m[0] + m[1]) / 2, (m[1] + m[2]) / 2, (m[2] + m[3]) / 2, m[3] * 1.2];
+    const w = [0, 0, 0, 0, 0];
+    if (percap <= a[0]) { w[0] = 1; return w; }
+    if (percap >= a[4]) { w[4] = 1; return w; }
+    let i = 0; while (percap > a[i + 1]) i++;
+    const f = (percap - a[i]) / (a[i + 1] - a[i]); w[i] = 1 - f; w[i + 1] = f; return w;
+  }
+  function basket(w) {
+    const s = {}; let t = 0;
+    cats.forEach(c => { s[c.id] = w.reduce((acc, v, q) => acc + v * D.shares[String(q + 1)][c.id], 0); t += s[c.id]; });
+    cats.forEach(c => s[c.id] /= t); return s;
+  }
+  const cInf = (id, y) => D.inflation[id][years.indexOf(y)];
+  const yInf = (s, y) => cats.reduce((a, c) => a + s[c.id] * cInf(c.id, y), 0);
+  const current = (st, year) => { const w = qWeights(st.spend / scale(st), year); return {w, s: basket(w)}; };
+  function groupLabel(w) {
+    const q = w.reduce((a, v, i) => a + v * (i + 1), 0);
+    return q < 1.5 ? "el 20% de hogares que menos gasta" : q < 2.5 ? "el segundo 20% de hogares" : q < 3.5 ? "los hogares de gasto medio" : q < 4.5 ? "el cuarto 20% de hogares" : "el 20% de hogares que más gasta";
+  }
+  const NOTES = {2008: "Energía y alimentos suben antes de la crisis financiera.", 2009: "La crisis hunde los precios del transporte y la energía.", 2015: "Petróleo barato: la inflación se vuelve negativa.", 2016: "Segundo año de precios a la baja.", 2020: "Pandemia: caen los carburantes.", 2021: "Empieza la escalada de la electricidad.", 2022: "Guerra de Ucrania: energía y alimentos se disparan.", 2023: "Baja la energía, pero los alimentos siguen subiendo. Rebaja del IVA de los alimentos."};
+  const NOTES_EN = {2008: "Energy and food rise ahead of the financial crisis.", 2009: "The crisis sinks transport and energy prices.", 2015: "Cheap oil: inflation turns negative.", 2016: "A second year of falling prices.", 2020: "Pandemic: fuel prices fall.", 2021: "Electricity prices start to climb.", 2022: "War in Ukraine: energy and food prices soar.", 2023: "Energy gets cheaper, but food keeps rising. VAT on food is cut."};
+  const note = y => (LANG === "en" ? NOTES_EN : NOTES)[y] || "";
+
+  /* Colour: stepped scale read from CSS variables */
+  const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function heat(x) {
+    const p = x * 100;
+    if (p <= -1.5) return cssv("--d2"); if (p < -0.25) return cssv("--d1"); if (p <= 0.75) return cssv("--z");
+    if (p <= 3) return cssv("--i1"); if (p <= 6) return cssv("--i2"); if (p <= 10) return cssv("--i3"); return cssv("--i4");
+  }
+  function ink(bg) {
+    const m = (bg || "").replace("#", ""); if (m.length !== 6) return "#111";
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16));
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? "#111" : "#fff";
+  }
+
+  /* Icons (24x24 line icons, also used inline as SVG) */
+  const ICON_D = {
+    "4": "M3 11 12 4l9 7v9h-6v-6H9v6H3z",
+    "1": "M4 9h16l-1.6 10.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8z M8 9l3-5M16 9l-3-5M9 13v3M12 13v3M15 13v3",
+    "7": "M3 16v-4l2.2-5h13.6l2.2 5v4z M5.5 12h13 M5.7 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0 M14.7 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0",
+    "11": "M7 3v18M5 3v5a2 2 0 0 0 4 0V3 M16 21V3c-2 1.5-3 4.5-3 7.5 0 1.5.8 2.5 3 2.5",
+    "12": "M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2",
+    "3": "M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-7 2-8 0z",
+    "9": "M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z M14 7v2M14 11v2M14 15v2",
+    "6": "M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z",
+    "5": "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3 M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3z M5 17v2M19 17v2",
+    "8": "M9 2.5h6a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z M11 18.5h2",
+    "2": "M8 3h8l-.8 6a3.2 3.2 0 0 1-6.4 0z M12 12.2V20M9 20.5h6",
+    "10": "M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v14"
+  };
+  const svgIcon = (id, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON_D[id]}"/></svg>`;
+
+  function allocate(s, N) {
+    const raw = order.map(id => ({id, v: s[id] * N}));
+    raw.forEach(r => { r.n = Math.floor(r.v); r.rem = r.v - r.n; });
+    const left = N - raw.reduce((a, r) => a + r.n, 0);
+    [...raw].sort((a, b) => b.rem - a.rem).slice(0, left).forEach(r => r.n++);
+    return raw;
+  }
+
+  /* Physics cart. opts: box, canvas, N, size (fraction of width), geom(W,H), style {lineScale, mesh, handle, wheels, fill} */
+  function Cart(opts) {
+    const M = window.Matter || null, box = opts.box, cv = opts.canvas, ctx = cv.getContext("2d");
+    const N = opts.N || 20, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const PATHS = {}; Object.keys(ICON_D).forEach(k => PATHS[k] = new Path2D(ICON_D[k]));
+    let W = 0, H = 0, S = 0, G, engine = null, items = [], colors = {}, lastKey = null, lastS = null, curYear = null, drawn = [], hover = null, mouse = null;
+    const tip = document.createElement("div");
+    tip.setAttribute("role", "tooltip");
+    tip.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--ink,#111);color:#fff;font:600 13px/1.3 var(--sans,system-ui),sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;transform:translate(-50%,calc(-100% - 10px));box-shadow:0 4px 12px rgba(0,0,0,.18)";
+    box.appendChild(tip);
+    const wall = (a, b, t) => M.Bodies.rectangle((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1]) + t, t, {isStatic: true, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), friction: 0.6});
+    function setup() {
+      const r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(1, Math.min(r.width, 2400)); H = Math.max(1, Math.min(r.height, 2400)); S = W * (opts.size || 0.105);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      G = opts.geom(W, H);
+      if (!M) return;
+      if (engine) { M.World.clear(engine.world, false); M.Engine.clear(engine); }
+      engine = M.Engine.create({enableSleeping: true}); engine.gravity.y = 1.15;
+      const t = Math.max(10, W * 0.03);
+      M.Composite.add(engine.world, [wall([G.tl[0], G.tl[1] - H], G.bl, t), wall([G.tr[0], G.tr[1] - H], G.br, t), wall([G.bl[0] - t, G.bl[1] + t / 2], [G.br[0] + t, G.br[1] + t / 2], t)]);
+      items = [];
+    }
+    function spawn(id, delay) {
+      const o = {id, body: null}; items.push(o);
+      setTimeout(() => {
+        if (!engine || o.cancel || !items.includes(o)) return;
+        const x = G.bl[0] + S + Math.random() * Math.max(1, G.br[0] - G.bl[0] - 2 * S);
+        const b = M.Bodies.rectangle(x, -S - Math.random() * S, S, S, {chamfer: {radius: S * 0.18}, restitution: 0.25, friction: 0.5, frictionAir: 0.012, angle: (Math.random() - 0.5) * 0.9});
+        M.Body.setVelocity(b, {x: (Math.random() - 0.5) * 2, y: 2 + Math.random() * 3});
+        M.Composite.add(engine.world, b); o.body = b;
+      }, reduce ? 0 : delay);
+    }
+    function retire(o) { if (!o.body) { o.cancel = true; items = items.filter(q => q !== o); return; } o.dying = performance.now(); o.body.isSensor = true; items.forEach(q => q.body && M.Sleeping.set(q.body, false)); }
+    function sync(alloc, instant) {
+      const live = id => items.filter(o => o.id === id && !o.dying);
+      alloc.forEach(r => { const cur = live(r.id); if (cur.length > r.n) cur.sort(() => Math.random() - 0.5).slice(0, cur.length - r.n).forEach(retire); });
+      let d = 0; alloc.forEach(r => { for (let k = live(r.id).length; k < r.n; k++) { spawn(r.id, instant ? 0 : d); d += instant ? 0 : 85; } });
+    }
+    function update(s, year) {
+      lastS = s; curYear = year; colors = {}; cats.forEach(c => colors[c.id] = heat(cInf(c.id, year)));
+      const alloc = allocate(s, N), key = alloc.map(r => r.id + ":" + r.n).join(",");
+      if (!M) { items = []; alloc.forEach(r => { for (let k = 0; k < r.n; k++) items.push({id: r.id}); }); }
+      else if (key !== lastKey) sync(alloc, false);
+      lastKey = key; return alloc;
+    }
+    function shake() {
+      if (!M) return;
+      items.forEach(o => { if (!o.dying && o.body) { M.Sleeping.set(o.body, false); M.Body.setVelocity(o.body, {x: (Math.random() - 0.5) * 6, y: -6 - Math.random() * 6}); M.Body.setAngularVelocity(o.body, (Math.random() - 0.5) * 0.3); } });
+    }
+    function product(x, y, ang, id, alpha, sc, o) {
+      const bg = colors[id] || "#ddd";
+      drawn.push({x, y, ang, id, sc, o});
+      if (o && o === hover) sc *= 1.1;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc);
+      ctx.beginPath(); ctx.roundRect(-S / 2, -S / 2, S, S, S * 0.18); ctx.fillStyle = bg; ctx.fill();
+      if (o && o === hover) { ctx.lineWidth = Math.max(2, S * 0.05); ctx.strokeStyle = cssv(opts.inkVar || "--ink") || "#111"; } else { ctx.lineWidth = Math.max(1, S * 0.02); ctx.strokeStyle = "rgba(0,0,0,.18)"; } ctx.stroke();
+      const k = S * 0.62 / 24; ctx.scale(k, k); ctx.translate(-12, -12);
+      ctx.lineWidth = 1.7; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ink(bg); ctx.stroke(PATHS[id]);
+      ctx.restore();
+    }
+    function cart(front) {
+      const inkc = cssv(opts.inkVar || "--ink"), lw = Math.max(3, W * 0.012) * (opts.lineScale || 1);
+      const poly = () => { ctx.beginPath(); ctx.moveTo(...G.tl); ctx.lineTo(...G.tr); ctx.lineTo(...G.br); ctx.lineTo(...G.bl); ctx.closePath(); };
+      ctx.save(); ctx.strokeStyle = inkc; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      if (!front) { poly(); ctx.fillStyle = cssv(opts.fillVar || "--soft"); ctx.globalAlpha = .6; ctx.fill(); ctx.restore(); return; }
+      ctx.globalAlpha = .22; ctx.lineWidth = Math.max(1, lw * 0.3);
+      for (let i = 1; i < 9; i++) { const t = i / 9; ctx.beginPath(); ctx.moveTo(G.tl[0] + (G.tr[0] - G.tl[0]) * t, G.tl[1]); ctx.lineTo(G.bl[0] + (G.br[0] - G.bl[0]) * t, G.bl[1]); ctx.stroke(); }
+      for (let j = 1; j < 4; j++) { const t = j / 4, y = G.tl[1] + (G.bl[1] - G.tl[1]) * t; ctx.beginPath(); ctx.moveTo(G.tl[0] + (G.bl[0] - G.tl[0]) * t, y); ctx.lineTo(G.tr[0] + (G.br[0] - G.tr[0]) * t, y); ctx.stroke(); }
+      ctx.globalAlpha = 1; ctx.lineWidth = lw; poly(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(G.tl[0] - 0.11 * W, G.tl[1] - 0.12 * H); ctx.lineTo(G.tl[0] - 0.05 * W, G.tl[1] - 0.12 * H); ctx.lineTo(...G.tl); ctx.stroke();
+      const fy = G.bl[1] + 0.08 * H;
+      ctx.beginPath(); ctx.moveTo(...G.bl); ctx.lineTo(G.bl[0] + 0.03 * W, fy); ctx.lineTo(G.br[0] - 0.02 * W, fy); ctx.stroke();
+      const wr = W * 0.035;
+      [[G.bl[0] + 0.07 * W, fy + wr + lw * 0.6], [G.br[0] - 0.07 * W, fy + wr + lw * 0.6]].forEach(([x, y]) => {
+        ctx.beginPath(); ctx.arc(x, y, wr, 0, Math.PI * 2); ctx.fillStyle = cssv(opts.bgVar || "--paper"); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, wr * 0.25, 0, Math.PI * 2); ctx.fillStyle = inkc; ctx.fill();
+      });
+      ctx.restore();
+    }
+    function frame(now) {
+      if (engine) M.Engine.update(engine, 1000 / 60);
+      ctx.clearRect(0, 0, W, H); cart(false); drawn = [];
+      if (M) {
+        items = items.filter(o => { if (o.dying && now - o.dying > 350) { M.Composite.remove(engine.world, o.body); return false; } return true; });
+        items.forEach(o => { if (!o.body) return; let a = 1, sc = 1; if (o.dying) { const k = Math.min(1, (now - o.dying) / 350); a = 1 - k; sc = 1 + k * .25; } product(o.body.position.x, o.body.position.y, o.body.angle, o.id, a, sc, o.dying ? null : o); });
+      } else {
+        const cols = 6; items.forEach((o, i) => { const r = Math.floor(i / cols), c = i % cols, y = G.bl[1] - S * (r + .55) - 2, t = (y - G.tl[1]) / (G.bl[1] - G.tl[1]), xl = G.tl[0] + (G.bl[0] - G.tl[0]) * t, xr = G.tr[0] + (G.br[0] - G.tr[0]) * t; product(xl + (xr - xl) * (c + .5) / cols, y, 0, o.id, 1, 1, o); });
+      }
+      cart(true); if (mouse) pick(); requestAnimationFrame(frame);
+    }
+    /* Hover: name and inflation of the product under the pointer */
+    function pick() {
+      let hit = null;
+      for (let i = drawn.length - 1; i >= 0; i--) {
+        const d = drawn[i]; if (!d.o) continue;
+        const dx = mouse.x - d.x, dy = mouse.y - d.y, c = Math.cos(-d.ang), s2 = Math.sin(-d.ang);
+        const lx = dx * c - dy * s2, ly = dx * s2 + dy * c, h = S * d.sc / 2;
+        if (Math.abs(lx) <= h && Math.abs(ly) <= h) { hit = d; break; }
+      }
+      hover = hit ? hit.o : null;
+      if (hit) {
+        const v = curYear != null ? cInf(hit.id, curYear) : null;
+        const html = `<b>${nameOf(hit.id)}</b>` + (v != null ? `<br><span style="font-weight:400;opacity:.85">${LANG === "en" ? "Inflation" : "Inflación"} ${curYear}: ${pct(v)}</span>` : "");
+        if (tip.innerHTML !== html) tip.innerHTML = html;
+        tip.style.left = Math.min(W - 70, Math.max(70, hit.x)) + "px"; tip.style.top = (hit.y - S * hit.sc / 2) + "px"; tip.style.opacity = "1";
+        cv.style.cursor = "help";
+      } else { tip.style.opacity = "0"; cv.style.cursor = ""; }
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; };
+    cv.addEventListener("pointermove", pos);
+    cv.addEventListener("pointerdown", pos);
+    cv.addEventListener("pointerleave", () => { mouse = null; hover = null; tip.style.opacity = "0"; cv.style.cursor = ""; });
+    setup(); requestAnimationFrame(frame);
+    box.addEventListener("click", shake);
+    let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { setup(); lastKey = null; if (lastS && M) sync(allocate(lastS, N), true); lastKey = lastS ? allocate(lastS, N).map(r => r.id + ":" + r.n).join(",") : null; }, 200); });
+    return {update, shake};
+  }
+
+  return {setLang: l => { LANG = l; }, lang: () => LANG, note, D, cats, years, order, nameOf, nf, pct, eur, scale, qWeights, basket, cInf, yInf, current, groupLabel, NOTES, heat, ink, ICON_D, svgIcon, allocate, Cart};
+})();
+
+</script>
+<script>window.OWN_BASKET=true;</script>
+<script>
+(function(){
+const C = window.InflCore, $ = id => document.getElementById(id), D = C.D;
+const OWN = !!window.OWN_BASKET;
+
+/* ---------- texts ---------- */
+const T = {
+es: {
+  title: "¿Por qué no todos sufrimos la misma inflación?",
+  kick: "Inflación personal",
+  h1: "¿Por qué no todos sufrimos la misma inflación?",
+  dek: "La inflación mide cuánto más cuesta lo que compras. Pero cada hogar compra cosas distintas, así que cada uno tiene la suya. Baja para verlo y, al final, calcula la tuya.",
+  by: "Por Ágatha del Olmo Tirado · Datos: EPF e IPC (INE), 2007–2025",
+  jump: "Saltar a mi ticket ↓",
+  ariaA: "Carrito de la compra: 20 productos, cada uno un 5 % del gasto, coloreados según su inflación",
+  ariaB: "Tu carrito: 20 productos, cada uno un 5 % de tu gasto, coloreados según su inflación",
+  hudSmall: "SU INFLACIÓN",
+  step0: '<h2>Esto es un carrito de la compra</h2><p>Representa <span class="hl">todo lo que gasta un hogar en un mes</span>: vivienda y luz, comida, transporte, restaurantes… Cada producto representa un 5 % del gasto.</p><p>El color de cada producto es su <b>inflación</b>: cuánto subió o bajó su precio ese año. Rojo, mucho; azul, bajó.</p>',
+  step1: '<h2>Con menos dinero, más parte va a vivienda y comida</h2><p>Imagina 100 hogares de España puestos en fila, del que menos gasta al que más. En los 20 primeros de la fila, los que menos gastan, la vivienda y la energía se llevan <b id="q1h"></b> de su gasto y la comida, <b id="q1f"></b>.</p><p>Es la <span class="hl">ley de Engel</span>, que Ernst Engel describió en 1857: cuanto menos tienes, más parte va a lo básico.</p>',
+  step2: '<h2>Con más dinero, se gasta una mayor proporción en vehículos y restaurantes</h2><p>En los 20 últimos de esa fila de 100, los que más gastan, la comida baja a <b id="q5f"></b> de su gasto, y transporte y restaurantes suben hasta <b id="q5tr"></b>.</p><p>Misma economía, carritos muy distintos.</p>',
+  step3: '<h2>2022: se encareció lo básico</h2><p>Con la guerra de Ucrania, la inflación de vivienda y energía fue de <b id="e22"></b> y la de alimentación, de <b id="f22"></b>. Justo lo que más llena los carritos con menos dinero.</p><div class="vs"><div>Inflación de los que menos gastan<b id="v22a"></b></div><div>Inflación de los que más gastan<b id="v22b"></b></div></div>',
+  step4: '<h2>2023: el giro</h2><p>Los precios de vivienda y energía <span class="hl">bajaron (<b id="e23"></b>)</span> mientras la comida seguía subiendo. Como la factura de la luz pesa más en los hogares con menos dinero, esta vez su inflación fue la más baja.</p><div class="vs"><div>Inflación de los que menos gastan<b id="v23a"></b></div><div>Inflación de los que más gastan<b id="v23b"></b></div></div>',
+  mid: "Un hogar de gasto medio", low: "Los 20 hogares de la fila que menos gastan", high: "Los 20 hogares de la fila que más gastan",
+  legend: "Inflación: ", leg: ["bajó", "≈ 0", "hasta 3 %", "3–6 %", "6–10 %", "más de 10 %"],
+  cH: "¿Y tu carrito?",
+  cP: "Indica cuántos sois en casa y cuánto gastáis al mes. Al final puedes llevarte tu ticket con tu inflación.",
+  tSub: "*** TU TICKET ***", tStore: "Ticket de<br>tu cesta", tShop: "Supermercado de la inflación · Desde 2007",
+  cap: 'Este carrito es tu cesta: 20 productos, cada uno representa un 5 % de lo que gastas. El color es su inflación en <span class="yrTxt">2022</span>.',
+  adults: "Adultos", kids: "Menores de 13", spendL: "Gasto del hogar al mes",
+  adM: "Un adulto menos", adP: "Un adulto más", chM: "Un menor menos", chP: "Un menor más", spendA: "Gasto mensual del hogar",
+  qH: "¿Dónde está tu hogar en la fila?", endL: "← gastan menos", endR: "gastan más →", you: "TÚ",
+  year: "Año", yP: "Año anterior", yN: "Año siguiente", playA: "▶ Todos", playS: "■ Parar",
+  histL: "Tu inflación cada año",
+  modeL: "Qué cesta usar", modeGroup: "Cesta de hogares como el mío", modeOwn: "Mi propia cesta",
+  hintGroup: "Tu cesta se estima con lo que gastan los hogares parecidos al tuyo. Si sabes cuánto dedicas a cada cosa, elige <b>Mi propia cesta</b> y ajústala.",
+  hintOwn: 'Mueve cada barra para indicar qué parte de tu gasto va a cada cosa. Lo que aún no hayas tocado se reajusta solo para que todo sume 100 %. <button type="button" id="ownReset">Volver a empezar</button>',
+  colItem: "Artículo", colSpend: "Gastas<br>al mes", colInf: "Inflación",
+  totalK: 'Tu<br>inflación<br><span class="yrTxt">2022</span>',
+  natL: "Media en España",
+  hideL: "Ocultar mis gastos en euros en el ticket", getBtn: "Imprimir mi ticket",
+  printing: "Imprimiendo…", done: "Listo: tu ticket se ha descargado como imagen.", fail: "No se pudo descargar aquí. Prueba a imprimirlo en papel.",
+  thanks: "GRACIAS POR SU VISITA",
+  credit: 'Basado en el TFG <a href="https://agathadelolmo.github.io/portfolio/proyectos/TFG_doc.pdf">«Desigualdad inflacionaria en España (2006–2025)»</a> · Ágatha del Olmo Tirado',
+  how: 'Cómo se calcula: para comparar hogares de distinto tamaño, tu gasto se divide entre los "adultos equivalentes" (1 el primer adulto, 0,7 cada adulto más, 0,3 cada menor de 13). Con eso se te sitúa en la fila de hogares de la Encuesta de Presupuestos Familiares de ese año. Tu cesta es la de los hogares que gastan como tú, y tu inflación, la subida de precios de cada categoría ponderada por lo que pesa en tu cesta. Fuente: EPF e IPC (INE). La media en España es una aproximación, no el IPC oficial.',
+  howOwn: " Si eliges «Mi propia cesta», se usan tus porcentajes en lugar de los de tu grupo, iguales para todos los años.",
+  alone: "vives solo/a", many: n => `sois ${n} en casa`,
+  like: ["los hogares que menos gastan", "los hogares que gastan algo menos que la media", "los hogares de en medio", "los hogares que gastan algo más que la media", "los hogares que más gastan"],
+  q: (p, people, like) => `Si se pusieran en fila 100 hogares de España, del que menos gasta al que más, el tuyo sería <b>más o menos el número ${p}</b> (teniendo en cuenta que ${people}). Por eso tu carrito se llena como el de ${like}.`,
+  qOwn: (p, people) => `Si se pusieran en fila 100 hogares de España, del que menos gasta al que más, el tuyo sería <b>más o menos el número ${p}</b> (teniendo en cuenta que ${people}). Tu carrito, eso sí, lo has llenado tú.`,
+  explain: (a, b, x) => `Lo que en ${a} te costaba <b>100 €</b>, en ${b} te costó <b>${x} €</b>.`,
+  same: "Tu inflación fue <b>igual que la media</b>.",
+  diff: (d, up) => `Tu inflación fue <b>${d} puntos ${up ? "mayor" : "menor"} que la media</b>.`,
+  /* receipt image */
+  pTop: "*** TU TICKET ***", pL1: "TICKET DE", pL2: "TU CESTA", pShop: y => `Supermercado de la inflación · ${y}`,
+  pHome: (a, c) => `Hogar: ${a} ${a === 1 ? "adulto" : "adultos"}` + (c ? ` y ${c} ${c === 1 ? "menor" : "menores"}` : ""),
+  pMonth: "/mes", pHid: "*.*** €/mes", pHidRow: "*** €", pPos: "Puesto en la fila de 100 hogares: nº ",
+  pBasket: own => `Cesta: ${own ? "la mía propia" : "de hogares como el mío"}`,
+  pItem: "ARTÍCULO", pSpend: "GASTAS", pInf: "INFLACIÓN", pHidden: "*** Importes ocultos por privacidad",
+  pYour: "TU INFLACIÓN", pExplain: (a, b, x) => `Lo que en ${a} costaba 100 €, en ${b} costó ${x} €.`,
+  pSame: "Tu inflación fue igual que la media.", pDiff: (d, up) => `Tu inflación fue ${d} puntos ${up ? "mayor" : "menor"} que la media.`,
+  pThanks: "GRACIAS POR SU VISITA", pCalc: "Calcula la tuya en:", pData: "Datos: EPF e IPC (INE) · TFG de Ágatha del Olmo Tirado",
+  file: "ticket-inflacion", btn: "English"
+},
+en: {
+  title: "Why don't we all face the same inflation?",
+  kick: "Personal inflation",
+  h1: "Why don't we all face the same inflation?",
+  dek: "Inflation measures how much more the things you buy cost. But every household buys different things, so each one has its own. Scroll down to see why and, at the end, calculate yours.",
+  by: "By Ágatha del Olmo Tirado · Data: Household Budget Survey and CPI (INE, Spain), 2007–2025",
+  jump: "Skip to my receipt ↓",
+  ariaA: "Shopping cart: 20 products, each 5% of spending, coloured by their inflation",
+  ariaB: "Your cart: 20 products, each 5% of your spending, coloured by their inflation",
+  hudSmall: "THEIR INFLATION",
+  step0: '<h2>This is a shopping cart</h2><p>It stands for <span class="hl">everything a household spends in a month</span>: housing and electricity, food, transport, restaurants… Each product represents 5% of spending.</p><p>The colour of each product is its <b>inflation</b>: how much its price rose or fell that year. Red, a lot; blue, it fell.</p>',
+  step1: '<h2>With less money, more goes to housing and food</h2><p>Imagine 100 Spanish households standing in line, from the one that spends least to the one that spends most. For the first 20 in line, those who spend least, housing and energy take <b id="q1h"></b> of their spending and food <b id="q1f"></b>.</p><p>This is <span class="hl">Engel\'s law</span>, described by Ernst Engel in 1857: the less you have, the bigger the share that goes on the basics.</p>',
+  step2: '<h2>With more money, a bigger share goes on vehicles and restaurants</h2><p>For the last 20 in that line of 100, those who spend most, food falls to <b id="q5f"></b> of their spending, while transport and restaurants rise to <b id="q5tr"></b>.</p><p>Same economy, very different carts.</p>',
+  step3: '<h2>2022: the basics got pricier</h2><p>With the war in Ukraine, inflation in housing and energy reached <b id="e22"></b> and in food <b id="f22"></b>. Exactly what fills the carts of those with less money.</p><div class="vs"><div>Inflation of those who spend least<b id="v22a"></b></div><div>Inflation of those who spend most<b id="v22b"></b></div></div>',
+  step4: '<h2>2023: the turnaround</h2><p>Housing and energy prices <span class="hl">fell (<b id="e23"></b>)</span> while food kept rising. Since the electricity bill weighs more on households with less money, this time their inflation was the lowest.</p><div class="vs"><div>Inflation of those who spend least<b id="v23a"></b></div><div>Inflation of those who spend most<b id="v23b"></b></div></div>',
+  mid: "A middle-spending household", low: "The 20 households in line that spend least", high: "The 20 households in line that spend most",
+  legend: "Inflation: ", leg: ["fell", "≈ 0", "up to 3%", "3–6%", "6–10%", "over 10%"],
+  cH: "What about your cart?",
+  cP: "Tell us how many people live in your home and how much you spend a month. At the end you can take away a receipt with your inflation.",
+  tSub: "*** YOUR RECEIPT ***", tStore: "Your basket<br>receipt", tShop: "The inflation supermarket · Since 2007",
+  cap: 'This cart is your basket: 20 products, each representing 5% of what you spend. The colour is its inflation in <span class="yrTxt">2022</span>.',
+  adults: "Adults", kids: "Children under 13", spendL: "Household spending per month",
+  adM: "One adult fewer", adP: "One more adult", chM: "One child fewer", chP: "One more child", spendA: "Monthly household spending",
+  qH: "Where is your household in the line?", endL: "← spend less", endR: "spend more →", you: "YOU",
+  year: "Year", yP: "Previous year", yN: "Next year", playA: "▶ All", playS: "■ Stop",
+  histL: "Your inflation each year",
+  modeL: "Which basket to use", modeGroup: "Households like mine", modeOwn: "My own basket",
+  hintGroup: "Your basket is estimated from what similar households spend. If you know how much goes on each thing, choose <b>My own basket</b> and adjust it.",
+  hintOwn: 'Move each bar to show what share of your spending goes on each thing. Anything you haven\'t touched yet adjusts itself so everything adds up to 100%. <button type="button" id="ownReset">Start again</button>',
+  colItem: "Item", colSpend: "You spend<br>a month", colInf: "Inflation",
+  totalK: 'Your<br>inflation<br><span class="yrTxt">2022</span>',
+  natL: "Spain average",
+  hideL: "Hide my spending in euros on the receipt", getBtn: "Print my receipt",
+  printing: "Printing…", done: "Done: your receipt has been downloaded as an image.", fail: "Couldn't download it here. Try printing it on paper.",
+  thanks: "THANK YOU FOR SHOPPING",
+  credit: 'Based on the bachelor\'s thesis <a href="https://agathadelolmo.github.io/portfolio/projects/tfg_eng.pdf">“Inflationary inequality in Spain (2006–2025)”</a> · Ágatha del Olmo Tirado',
+  how: 'How it works: to compare households of different sizes, your spending is divided by "equivalent adults" (1 for the first adult, 0.7 for each extra adult, 0.3 for each child under 13). That places you in the line of households from that year\'s Household Budget Survey. Your basket is that of households who spend like you, and your inflation is the price rise of each category weighted by its share of your basket. Source: Household Budget Survey and CPI (INE). The Spain average is an approximation, not the official CPI.',
+  howOwn: " If you choose “My own basket”, your own shares are used instead of your group's, the same for every year.",
+  alone: "you live alone", many: n => `there are ${n} of you at home`,
+  like: ["the households that spend least", "households that spend a bit less than average", "households in the middle", "households that spend a bit more than average", "the households that spend most"],
+  q: (p, people, like) => `If 100 Spanish households stood in line, from the one that spends least to the one that spends most, yours would be <b>roughly number ${p}</b> (given that ${people}). That's why your cart fills up like those of ${like}.`,
+  qOwn: (p, people) => `If 100 Spanish households stood in line, from the one that spends least to the one that spends most, yours would be <b>roughly number ${p}</b> (given that ${people}). Your cart, though, is one you filled yourself.`,
+  explain: (a, b, x) => `What cost you <b>€100</b> in ${a} cost you <b>€${x}</b> in ${b}.`,
+  same: "Your inflation was <b>the same as the average</b>.",
+  diff: (d, up) => `Your inflation was <b>${d} points ${up ? "higher" : "lower"} than the average</b>.`,
+  pTop: "*** YOUR RECEIPT ***", pL1: "YOUR BASKET", pL2: "RECEIPT", pShop: y => `The inflation supermarket · ${y}`,
+  pHome: (a, c) => `Household: ${a} ${a === 1 ? "adult" : "adults"}` + (c ? ` and ${c} ${c === 1 ? "child" : "children"}` : ""),
+  pMonth: "/month", pHid: "€*,***/month", pHidRow: "€***", pPos: "Place in the line of 100 households: no. ",
+  pBasket: own => `Basket: ${own ? "my own" : "households like mine"}`,
+  pItem: "ITEM", pSpend: "YOU SPEND", pInf: "INFLATION", pHidden: "*** Amounts hidden for privacy",
+  pYour: "YOUR INFLATION", pExplain: (a, b, x) => `What cost €100 in ${a} cost €${x} in ${b}.`,
+  pSame: "Your inflation was the same as the average.", pDiff: (d, up) => `Your inflation was ${d} points ${up ? "higher" : "lower"} than the average.`,
+  pThanks: "THANK YOU FOR SHOPPING", pCalc: "Calculate yours at:", pData: "Data: HBS and CPI (INE) · Thesis by Ágatha del Olmo Tirado",
+  file: "inflation-receipt", btn: "Español"
+}};
+let L = "es";
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "es") L = q;
+  else if (!/^(es|ca|gl|eu)\b/i.test(navigator.language || "es")) L = "en";
+} catch (e) {}
+const t = k => T[L][k];
+
+/* ---------- carts ---------- */
+const geom = (W, H) => ({tl: [0.16 * W, 0.20 * H], tr: [0.97 * W, 0.20 * H], br: [0.89 * W, 0.80 * H], bl: [0.27 * W, 0.80 * H]});
+const cartA = C.Cart({box: $("cartboxA"), canvas: $("cvA"), N: 20, size: 0.1, bgVar: "--bg", geom});
+const cartB = C.Cart({box: $("cartboxB"), canvas: $("cvB"), N: 20, size: 0.1, bgVar: "--paper", fillVar: "--z", geom});
+const LEGV = ["--d2", "--z", "--i1", "--i2", "--i3", "--i4"];
+
+/* ---------- story ---------- */
+const pc = x => C.nf(x * 100, 0) + (L === "en" ? "%" : " %"), sh = (q, id) => D.shares[q][id], qi = (q, y) => D.quintile_inflation[q][String(y)];
+function fillStory(){
+  $("q1h").textContent = pc(sh("1","4")); $("q1f").textContent = pc(sh("1","1"));
+  $("q5f").textContent = pc(sh("5","1")); $("q5tr").textContent = pc(sh("5","7") + sh("5","11"));
+  $("e22").textContent = C.pct(C.cInf("4", 2022)); $("f22").textContent = C.pct(C.cInf("1", 2022));
+  $("v22a").textContent = C.pct(qi("1", 2022)); $("v22b").textContent = C.pct(qi("5", 2022));
+  $("e23").textContent = C.pct(C.cInf("4", 2023));
+  $("v23a").textContent = C.pct(qi("1", 2023)); $("v23b").textContent = C.pct(qi("5", 2023));
+}
+const quint = q => { const w = [0,0,0,0,0]; w[q - 1] = 1; return C.basket(w); };
+const SCENES = [[3, 2022, "mid"], [1, 2022, "low"], [5, 2022, "high"], [1, 2022, "low"], [1, 2023, "low"]];
+let scene = 0;
+function show(i){ scene = i; const [q, y, who] = SCENES[i], s = quint(q); cartA.update(s, y); $("hudWho").textContent = t(who); $("hudYear").textContent = y; $("hudNum").textContent = C.pct(C.yInf(s, y)); }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.step); }), {rootMargin: "-45% 0px -45% 0px"});
+document.querySelectorAll(".step").forEach(el => io.observe(el));
+
+/* ---------- receipt ---------- */
+let st = {spend: 2000, adults: 2, children: 0, year: 2022}, timer = null;
+let own = false, cs = null, touched = new Set(), itemsKey = "";
+function place(st, y){
+  const m = D.thresholds[String(y)], x = st.spend / C.scale(st);
+  let p;
+  if (x <= m[0]) p = 20 * x / m[0];
+  else if (x >= m[3]) p = 80 + 20 * (1 - m[3] / x);
+  else { let i = 0; while (x > m[i + 1]) i++; p = 20 * (i + 1) + 20 * (x - m[i]) / (m[i + 1] - m[i]); }
+  return Math.min(99, Math.max(1, Math.round(p)));
+}
+const like = p => t("like")[Math.min(4, Math.floor((p - 1) / 20))];
+const basketFor = y => own ? cs : C.current(st, y).s;
+const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/></svg>';
+const cells = [];
+for (let i = 0; i < 20; i++) { const s = document.createElement("span"); s.innerHTML = HOUSE; $("line").insertBefore(s, $("you")); cells.push(s); }
+const hb = {};
+C.years.forEach(y => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="b"></span>'; b.setAttribute("aria-label", y); b.onclick = () => { stop(); st.year = y; render(); }; $("hist").appendChild(b); hb[y] = b; });
+const r1 = x => Math.round(x * 1000) / 1000;
+
+/* own basket: move one category, untouched ones absorb the change */
+function setShare(id, v){
+  const others = C.cats.map(c => c.id).filter(k => k !== id);
+  let free = others.filter(k => !touched.has(k)), fixed = others.filter(k => touched.has(k)).reduce((a, k) => a + cs[k], 0);
+  if (!free.length) { free = others; fixed = 0; }
+  v = Math.max(0, Math.min(v, 1 - fixed));
+  const rest = 1 - fixed - v, fs = free.reduce((a, k) => a + cs[k], 0);
+  free.forEach(k => cs[k] = fs > 1e-9 ? cs[k] * rest / fs : rest / free.length);
+  cs[id] = v; touched.add(id);
+}
+function startOwn(){ cs = {...C.current(st, st.year).s}; touched = new Set(); }
+
+function renderItems(s, y){
+  const key = (own ? "own" : "grp") + L;
+  const rows = C.cats.map(c => ({id: c.id, e: s[c.id] * st.spend, p: C.cInf(c.id, y), sh: s[c.id]}));
+  const ul = $("items");
+  if (own && key === itemsKey) {
+    rows.forEach(r => {
+      const li = ul.querySelector(`li[data-id="${r.id}"]`);
+      li.querySelector(".e").textContent = C.eur(r.e);
+      const pe = li.querySelector(".p"); pe.textContent = C.pct(r.p); pe.style.background = C.heat(r.p); pe.style.color = C.ink(C.heat(r.p));
+      const inp = li.querySelector("input"); if (document.activeElement !== inp || Math.abs(inp.value - r.sh * 100) > 0.3) inp.value = (r.sh * 100).toFixed(1);
+      li.querySelector("output").textContent = pc(r.sh) + " · " + C.eur(r.e);
+      li.classList.toggle("set", touched.has(r.id));
+    });
+    return;
+  }
+  itemsKey = key;
+  ul.classList.toggle("own", own);
+  if (!own) rows.sort((a, b) => b.e - a.e); else rows.sort((a, b) => C.order.indexOf(a.id) - C.order.indexOf(b.id));
+  ul.innerHTML = rows.map(r => `<li data-id="${r.id}" class="${touched.has(r.id) ? "set" : ""}"><span>${C.svgIcon(r.id)}</span><span class="nm">${C.nameOf(r.id)}</span><span class="e">${C.eur(r.e)}</span><span class="p" style="background:${C.heat(r.p)};color:${C.ink(C.heat(r.p))}">${C.pct(r.p)}</span>` +
+    (own ? `<div class="adj"><input type="range" min="0" max="100" step="0.5" value="${(r.sh * 100).toFixed(1)}" aria-label="${C.nameOf(r.id)}"><output>${pc(r.sh)} · ${C.eur(r.e)}</output></div>` : "") + `</li>`).join("");
+  if (own) ul.querySelectorAll("li").forEach(li => {
+    li.querySelector("input").addEventListener("input", e => { setShare(li.dataset.id, +e.target.value / 100); stop(); render(); });
+  });
+}
+function renderOwnBox(){
+  if (!OWN) return;
+  $("ownBox").hidden = false;
+  $("modeGroup").setAttribute("aria-pressed", String(!own)); $("modeOwn").setAttribute("aria-pressed", String(own));
+  $("ownHint").innerHTML = own ? t("hintOwn") : t("hintGroup");
+  const rb = $("ownReset"); if (rb) rb.onclick = () => { startOwn(); itemsKey = ""; render(); };
+}
+function render(){
+  const y = st.year, s = basketFor(y), you = C.yInf(s, y), nat = D.national[String(y)];
+  $("adOut").textContent = st.adults; $("chOut").textContent = st.children; $("spendOut").textContent = C.eur(st.spend); $("yOut").textContent = y;
+  document.querySelectorAll(".yrTxt").forEach(e => e.textContent = y);
+  cartB.update(s, y);
+  const p = place(st, y), k = Math.min(19, Math.floor((p - 1) / 5));
+  cells.forEach((c, i) => c.classList.toggle("me", i === k));
+  $("you").style.left = ((k + 0.5) / 20 * 100) + "%";
+  const n = st.adults + st.children, people = n === 1 ? t("alone") : t("many")(n);
+  $("qtext").innerHTML = own ? t("qOwn")(p, people) : t("q")(p, people, like(p));
+  renderItems(s, y);
+  $("total").textContent = C.pct(you); $("nat").textContent = C.pct(nat);
+  $("explain").innerHTML = t("explain")(y - 1, y, C.nf(100 * (1 + r1(you)), 2));
+  const diff = r1(you) - r1(nat);
+  $("cmp").innerHTML = (Math.abs(diff) < 0.0005 ? t("same") : t("diff")(C.nf(Math.abs(diff) * 100, 1), diff > 0)) + (C.note(y) ? " " + C.note(y) : "");
+  const ser = C.years.map(yy => C.yInf(basketFor(yy), yy));
+  const HH = 60, posM = Math.max(0, ...ser), negM = Math.max(0, ...ser.map(v => -v)), tot = posM + negM || 1, zero = HH * posM / tot;
+  $("hist").style.setProperty("--zero", zero + "px");
+  C.years.forEach((yy, i) => { const b = hb[yy].querySelector(".b"), h = Math.max(2, Math.abs(ser[i]) / tot * HH);
+    b.style.height = h + "px"; b.style.top = (ser[i] >= 0 ? zero - h : zero) + "px"; b.style.background = C.heat(ser[i]); hb[yy].setAttribute("aria-pressed", String(yy === y)); });
+}
+function stop(){ if (timer) { clearInterval(timer); timer = null; } $("play").textContent = t("playA"); }
+$("play").onclick = () => { if (timer) return stop(); if (st.year === C.years.at(-1)) st.year = C.years[0]; render(); $("play").textContent = t("playS");
+  timer = setInterval(() => { if (st.year >= C.years.at(-1)) return stop(); st.year++; render(); }, 1300); };
+$("yPrev").onclick = () => { stop(); st.year = Math.max(C.years[0], st.year - 1); render(); };
+$("yNext").onclick = () => { stop(); st.year = Math.min(C.years.at(-1), st.year + 1); render(); };
+$("spend").oninput = e => { st.spend = +e.target.value; render(); };
+$("adMinus").onclick = () => { st.adults = Math.max(1, st.adults - 1); render(); };
+$("adPlus").onclick = () => { st.adults = Math.min(8, st.adults + 1); render(); };
+$("chMinus").onclick = () => { st.children = Math.max(0, st.children - 1); render(); };
+$("chPlus").onclick = () => { st.children = Math.min(8, st.children + 1); render(); };
+if (OWN) {
+  $("modeGroup").onclick = () => { if (!own) return; own = false; renderOwnBox(); render(); };
+  $("modeOwn").onclick = () => { if (own) return; own = true; if (!cs) startOwn(); renderOwnBox(); render(); };
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+  C.setLang(L);
+  document.documentElement.lang = L; document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t(el.dataset.t));
+  document.querySelectorAll("[data-ta]").forEach(el => { const [a, k] = el.dataset.ta.split(":"); el.setAttribute(a, t(k)); });
+  ["legendA", "legendB"].forEach(id => $(id).innerHTML = t("legend") + LEGV.map((v, i) => `<span><i style="background:var(${v})"></i>${t("leg")[i]}</span>`).join(""));
+  $("you").textContent = t("you");
+  $("how").textContent = t("how") + (OWN ? t("howOwn") : "");
+  const other = L === "es" ? "en" : "es";
+  $("langBtn").textContent = t("btn"); $("langBtn").lang = other;
+  $("langBtn").setAttribute("aria-label", L === "es" ? "Switch to English" : "Cambiar a español");
+  $("getMsg").textContent = "";
+  itemsKey = "";
+  fillStory(); show(scene); stop(); renderOwnBox(); render();
+}
+$("langBtn").onclick = () => {
+  L = L === "es" ? "en" : "es"; applyLang();
+  try { const u = new URL(location.href); u.searchParams.set("lang", L); history.replaceState(null, "", u); } catch (e) {}
+};
+applyLang();
+
+/* ---------- download the receipt as an image ---------- */
+function ticketPNG(){
+  const y = st.year, s = basketFor(y), you = C.yInf(s, y), nat = D.national[String(y)], p = place(st, y);
+  const rows = C.cats.map(c => ({id: c.id, e: s[c.id] * st.spend, p: C.cInf(c.id, y)})).sort((a, b) => b.e - a.e);
+  const W = 640, PAD = 44, mono = '"Courier Prime","Courier New",monospace', sans = '"Schibsted Grotesk",system-ui,sans-serif';
+  const cartImg = $("cvB"), cartH = Math.round((W - 2 * PAD) * cartImg.height / Math.max(1, cartImg.width));
+  const hide = $("hideMoney").checked;
+  const H = 470 + cartH + rows.length * 30 + 250 + (hide ? 22 : 0) + (OWN ? 22 : 0);
+  const cv = document.createElement("canvas"), k = 2; cv.width = W * k; cv.height = H * k;
+  const g = cv.getContext("2d"); g.scale(k, k);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const paper = css("--paper"), ink = css("--ink"), mut = css("--pmuted");
+  g.fillStyle = css("--counter"); g.fillRect(0, 0, W, H);
+  g.fillStyle = paper; g.beginPath();
+  const top = 16, bot = H - 16;
+  g.moveTo(16, top); for (let x = 16; x < W - 16; x += 16) g.arc(x + 8, top, 8, Math.PI, 0, true);
+  g.lineTo(W - 16, bot); for (let x = W - 16; x > 16; x -= 16) g.arc(x - 8, bot, 8, 0, Math.PI, true);
+  g.closePath(); g.fill();
+  let yy = 60;
+  const text = (s, x, f, c = ink, al = "left") => { g.font = f; g.fillStyle = c; g.textAlign = al; g.fillText(s, x, yy); };
+  const dash = (w = 2, c = ink) => { g.save(); g.strokeStyle = c; g.lineWidth = w; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(PAD, yy); g.lineTo(W - PAD, yy); g.stroke(); g.restore(); };
+  text(t("pTop"), W / 2, `13px ${mono}`, mut, "center"); yy += 50;
+  text(t("pL1"), W / 2, `800 44px ${sans}`, ink, "center"); yy += 44;
+  text(t("pL2"), W / 2, `800 44px ${sans}`, ink, "center"); yy += 28;
+  text(t("pShop")(y), W / 2, `13px ${mono}`, mut, "center"); yy += 16;
+  g.drawImage(cartImg, PAD, yy, W - 2 * PAD, cartH); yy += cartH + 24;
+  text(t("pHome")(st.adults, st.children), PAD, `15px ${mono}`); text(hide ? t("pHid") : C.eur(st.spend) + t("pMonth"), W - PAD, `bold 15px ${mono}`, ink, "right"); yy += 24;
+  text(t("pPos") + (hide ? "**" : p), PAD, `15px ${mono}`); yy += 22;
+  if (OWN) { text(t("pBasket")(own), PAD, `15px ${mono}`); yy += 22; }
+  dash(); yy += 28;
+  text(t("pItem"), PAD + 30, `12px ${mono}`, mut); text(t("pSpend"), W - PAD - 110, `12px ${mono}`, mut, "right"); text(t("pInf"), W - PAD, `12px ${mono}`, mut, "right"); yy += 24;
+  rows.forEach(r => {
+    g.save(); g.translate(PAD, yy - 15); g.scale(18 / 24, 18 / 24); g.strokeStyle = ink; g.lineWidth = 1.8; g.lineCap = g.lineJoin = "round"; g.stroke(new Path2D(C.ICON_D[r.id])); g.restore();
+    text(C.nameOf(r.id), PAD + 30, `16px ${mono}`); text(hide ? t("pHidRow") : C.eur(r.e), W - PAD - 110, `14px ${mono}`, mut, "right");
+    const bg = C.heat(r.p), tw = 92;
+    g.fillStyle = bg; g.fillRect(W - PAD - tw, yy - 17, tw, 23); text(C.pct(r.p), W - PAD - 5, `bold 15px ${mono}`, C.ink(bg), "right");
+    yy += 30;
+  });
+  if (hide) { yy += 2; text(t("pHidden"), PAD, `13px ${mono}`, mut); yy += 20; }
+  yy -= 4; dash(); yy += 60;
+  text(t("pYour"), PAD, `800 20px ${sans}`); text(C.pct(you), W - PAD, `800 64px ${sans}`, ink, "right"); yy += 24;
+  text(String(y), PAD, `800 20px ${sans}`, ink); yy += 30;
+  text(t("pExplain")(y - 1, y, C.nf(100 * (1 + r1(you)), 2)), PAD, `15px ${mono}`); yy += 26;
+  text(t("natL"), PAD, `15px ${mono}`); text(C.pct(nat), W - PAD, `bold 15px ${mono}`, ink, "right"); yy += 24;
+  const diff = r1(you) - r1(nat);
+  text(Math.abs(diff) < 0.0005 ? t("pSame") : t("pDiff")(C.nf(Math.abs(diff) * 100, 1), diff > 0), PAD, `bold 15px ${mono}`); yy += 26;
+  dash(1, mut); yy += 34;
+  text(t("pThanks"), W / 2, `16px ${mono}`, ink, "center"); yy += 18;
+  const bx = W / 2 - 150; let x = bx; const pat = [2, 2, 3, 1, 1, 3, 2, 1, 3, 2, 1, 1]; let i = 0;
+  g.fillStyle = ink; while (x < bx + 300) { const w = pat[i % pat.length]; if (i % 2 === 0) g.fillRect(x, yy, w, 46); x += w; i++; } yy += 70;
+  const appUrl = /^https?:/.test(location.protocol) ? (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "") : "agathadelolmo.github.io/inflation_calculator";
+  text(t("pCalc"), W / 2, `13px ${mono}`, mut, "center"); yy += 18;
+  text(appUrl, W / 2, `bold 14px ${mono}`, ink, "center"); yy += 18;
+  text(t("pData"), W / 2, `13px ${mono}`, mut, "center");
+  return cv;
+}
+$("getTicket").onclick = async () => {
+  $("getMsg").textContent = t("printing");
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const cv = ticketPNG();
+    cv.toBlob(b => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `${t("file")}-${st.year}.png`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      $("getMsg").textContent = t("done");
+    }, "image/png");
+  } catch (e) { $("getMsg").textContent = t("fail"); }
+};
+})();
+</script>
+
+</body>
+</html>
